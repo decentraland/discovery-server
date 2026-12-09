@@ -2,7 +2,7 @@
 # (no uWebSockets), so musl/alpine would technically work — but we standardize on
 # trixie-slim to match the org's other new-stack services and stay compatible if
 # @dcl/uws-http-server is ever added.
-FROM node:24-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0 AS builderenv
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS builderenv
 
 WORKDIR /app
 
@@ -18,7 +18,7 @@ RUN yarn install --prod --frozen-lockfile
 
 ########################## END OF BUILD STAGE ##########################
 
-FROM node:24-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends tini && \
